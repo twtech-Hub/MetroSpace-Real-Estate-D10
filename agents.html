@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find an Agent | MetroSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        metro: { 
+                            dark: '#0f172a',
+                            primary: '#0ea5e9',
+                            light: '#f1f5f9',
+                            accent: '#6366f1'
+                        }
+                    },
+                    fontFamily: { sans: ['"Inter"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-metro-light text-slate-700 font-sans antialiased">
+
+    <nav class="bg-metro-dark py-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-metro-primary text-white rounded-lg flex items-center justify-center font-bold">
+                    <i class="fa-brands fa-connectdevelop"></i>
+                </div>
+                <span class="text-xl font-bold text-white tracking-tight">Metro<span class="text-metro-primary">Space</span></span>
+            </a>
+            <div class="flex items-center gap-4 text-white text-sm font-medium">
+                <a href="index.html" class="hover:text-metro-primary">Home</a>
+                <a href="contact.html" class="bg-white/10 px-4 py-2 rounded-lg hover:bg-metro-primary transition">Join as Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-white border-b border-slate-200 py-12 text-center">
+        <h1 class="text-3xl font-bold text-metro-dark mb-4">Meet Our Property Experts</h1>
+        <p class="text-slate-500 max-w-2xl mx-auto">Verified professionals with local expertise in Gulshan, Banani, and Bashundhara. Filter by area or specialization.</p>
+    </header>
+
+    <section class="max-w-[1400px] mx-auto px-6 -mt-8">
+        <div class="bg-white p-4 rounded-xl shadow-lg border border-slate-100 flex flex-col md:flex-row gap-4 items-center">
+            <div class="flex-1 relative w-full">
+                <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="agentSearch" onkeyup="filterAgents()" placeholder="Search Agent Name..." class="w-full bg-slate-50 pl-10 pr-4 py-3 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-metro-primary">
+            </div>
+            <div class="w-full md:w-48">
+                <select id="specialtyFilter" onchange="filterAgents()" class="w-full bg-slate-50 px-4 py-3 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-metro-primary cursor-pointer">
+                    <option value="all">All Specialties</option>
+                    <option value="residential">Residential</option>
+                    <option value="commercial">Commercial</option>
+                    <option value="land">Land / Plots</option>
+                </select>
+            </div>
+            <div class="w-full md:w-48">
+                <select class="w-full bg-slate-50 px-4 py-3 rounded-lg text-sm focus:outline-none focus:ring-1 focus:ring-metro-primary cursor-pointer">
+                    <option>Language</option>
+                    <option>Bangla</option>
+                    <option>English</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="agentGrid">
+            
+            <div class="agent-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl transition group" data-name="Rafiqul Islam" data-spec="residential">
+                <div class="relative h-64 bg-slate-200">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                        <h3 class="text-white font-bold text-lg">Rafiqul Islam</h3>
+                        <p class="text-metro-primary text-xs font-bold uppercase tracking-widest">Residential Lead</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-white p-1 rounded-full text-metro-primary shadow-sm" title="Verified Agent">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between text-sm text-slate-500 mb-4 border-b border-slate-100 pb-4">
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">12</span>
+                            <span class="text-xs">Sold</span>
+                        </div>
+                        <div class="text-center border-l border-r border-slate-100 px-4">
+                            <span class="block font-bold text-metro-dark text-lg">4.9</span>
+                            <span class="text-xs">Rating</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">5yr</span>
+                            <span class="text-xs">Exp.</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-2"></i> Gulshan, Banani</p>
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-language mr-2"></i> Bangla, English</p>
+                    </div>
+                    <div class="flex gap-2 mt-6">
+                        <a href="tel:+8801700000000" class="flex-1 border border-slate-200 text-slate-600 py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-50 transition">Call</a>
+                        <a href="#" class="flex-1 bg-metro-dark text-white py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-800 transition">Message</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="agent-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl transition group" data-name="Sarah Ahmed" data-spec="commercial">
+                <div class="relative h-64 bg-slate-200">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                        <h3 class="text-white font-bold text-lg">Sarah Ahmed</h3>
+                        <p class="text-metro-primary text-xs font-bold uppercase tracking-widest">Commercial Expert</p>
+                    </div>
+                    <div class="absolute top-4 right-4 bg-white p-1 rounded-full text-metro-primary shadow-sm" title="Verified Agent">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between text-sm text-slate-500 mb-4 border-b border-slate-100 pb-4">
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">08</span>
+                            <span class="text-xs">Leased</span>
+                        </div>
+                        <div class="text-center border-l border-r border-slate-100 px-4">
+                            <span class="block font-bold text-metro-dark text-lg">5.0</span>
+                            <span class="text-xs">Rating</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">3yr</span>
+                            <span class="text-xs">Exp.</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-2"></i> Tejgaon, Motijheel</p>
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-language mr-2"></i> Bangla, English</p>
+                    </div>
+                    <div class="flex gap-2 mt-6">
+                        <a href="tel:+8801700000000" class="flex-1 border border-slate-200 text-slate-600 py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-50 transition">Call</a>
+                        <a href="#" class="flex-1 bg-metro-dark text-white py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-800 transition">Message</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="agent-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl transition group" data-name="Tanvir Hasan" data-spec="land">
+                <div class="relative h-64 bg-slate-200">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                        <h3 class="text-white font-bold text-lg">Tanvir Hasan</h3>
+                        <p class="text-metro-primary text-xs font-bold uppercase tracking-widest">Land Specialist</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between text-sm text-slate-500 mb-4 border-b border-slate-100 pb-4">
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">25</span>
+                            <span class="text-xs">Sold</span>
+                        </div>
+                        <div class="text-center border-l border-r border-slate-100 px-4">
+                            <span class="block font-bold text-metro-dark text-lg">4.8</span>
+                            <span class="text-xs">Rating</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">12yr</span>
+                            <span class="text-xs">Exp.</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-2"></i> Purbachal, Bashundhara</p>
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-language mr-2"></i> Bangla</p>
+                    </div>
+                    <div class="flex gap-2 mt-6">
+                        <a href="tel:+8801700000000" class="flex-1 border border-slate-200 text-slate-600 py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-50 transition">Call</a>
+                        <a href="#" class="flex-1 bg-metro-dark text-white py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-800 transition">Message</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="agent-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-xl transition group" data-name="Metro Team" data-spec="residential">
+                <div class="relative h-64 bg-slate-200 flex items-center justify-center">
+                    <div class="w-full h-full bg-slate-800 flex items-center justify-center">
+                        <i class="fa-brands fa-connectdevelop text-6xl text-slate-700 group-hover:text-metro-primary transition"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                        <h3 class="text-white font-bold text-lg">Metro Team</h3>
+                        <p class="text-metro-primary text-xs font-bold uppercase tracking-widest">Support Desk</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between text-sm text-slate-500 mb-4 border-b border-slate-100 pb-4">
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">100+</span>
+                            <span class="text-xs">Deals</span>
+                        </div>
+                        <div class="text-center border-l border-r border-slate-100 px-4">
+                            <span class="block font-bold text-metro-dark text-lg">24/7</span>
+                            <span class="text-xs">Support</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block font-bold text-metro-dark text-lg">HQ</span>
+                            <span class="text-xs">Loc.</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-2"></i> Dhaka Wide</p>
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-language mr-2"></i> Bangla, English</p>
+                    </div>
+                    <div class="flex gap-2 mt-6">
+                        <a href="tel:+8801700000000" class="flex-1 border border-slate-200 text-slate-600 py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-50 transition">Call</a>
+                        <a href="#" class="flex-1 bg-metro-dark text-white py-2 rounded-lg text-xs font-bold text-center hover:bg-slate-800 transition">Message</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white border-t border-slate-100">
+        <div class="max-w-[1000px] mx-auto text-center">
+            <h2 class="text-2xl font-bold text-metro-dark mb-4">Are you a Real Estate Agent?</h2>
+            <p class="text-slate-500 mb-8">Join MetroSpace Pro. Get access to verified leads and CRM tools.</p>
+            <div class="flex justify-center gap-4">
+                <button class="bg-metro-primary text-white px-8 py-3 rounded-lg font-bold text-sm hover:bg-sky-400 transition">Register Now</button>
+                <button class="border border-slate-200 text-slate-600 px-8 py-3 rounded-lg font-bold text-sm hover:bg-slate-50 transition">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-metro-dark text-white py-8 mt-12">
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-xs text-slate-400">
+            <p>© 2026 MetroSpace. Connecting you with the best.</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterAgents() {
+            // Get values
+            const searchInput = document.getElementById('agentSearch').value.toLowerCase();
+            const specFilter = document.getElementById('specialtyFilter').value.toLowerCase();
+            
+            // Get Cards
+            const cards = document.querySelectorAll('.agent-card');
+
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                const spec = card.getAttribute('data-spec').toLowerCase();
+
+                // Logic matches?
+                const nameMatch = name.includes(searchInput);
+                const specMatch = (specFilter === 'all') || (spec === specFilter);
+
+                if (nameMatch && specMatch) {
+                    card.style.display = "block"; // Show
+                } else {
+                    card.style.display = "none"; // Hide
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

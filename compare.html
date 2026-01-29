@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Properties | MetroSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        metro: { 
+                            dark: '#0f172a',
+                            primary: '#0ea5e9',
+                            light: '#f1f5f9',
+                            accent: '#6366f1'
+                        }
+                    },
+                    fontFamily: { sans: ['"Inter"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .highlight-diff { background-color: #fef3c7 !important; /* Yellow-100 */ }
+    </style>
+</head>
+<body class="bg-metro-light text-slate-700 font-sans antialiased">
+
+    <nav class="bg-metro-dark py-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-metro-primary text-white rounded-lg flex items-center justify-center font-bold">
+                    <i class="fa-brands fa-connectdevelop"></i>
+                </div>
+                <span class="text-xl font-bold text-white tracking-tight">Metro<span class="text-metro-primary">Space</span></span>
+            </a>
+            <div class="flex items-center gap-4 text-white text-sm font-medium">
+                <a href="search.html" class="hover:text-metro-primary">Back to Listings</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-white border-b border-slate-200 py-8 sticky top-16 z-40">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-2xl font-bold text-metro-dark">Compare Listings</h1>
+                <p class="text-slate-500 text-sm">Viewing 3 of 3 selected properties</p>
+            </div>
+            <div class="flex gap-4">
+                <label class="flex items-center gap-2 text-sm font-bold text-slate-700 cursor-pointer select-none">
+                    <input type="checkbox" id="diffToggle" onchange="toggleDifferences()" class="w-4 h-4 accent-metro-primary">
+                    Highlight Differences
+                </label>
+                <button class="bg-metro-light text-slate-600 px-4 py-2 rounded-lg text-sm font-bold hover:bg-slate-200 transition">Clear All</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 overflow-x-auto">
+        <div class="max-w-[1400px] mx-auto min-w-[1000px]">
+            <table class="w-full text-left border-collapse" id="compareTable">
+                
+                <thead>
+                    <tr>
+                        <th class="p-4 w-1/4 bg-transparent border-none"></th> <th class="p-4 w-1/4 align-top" id="col-1">
+                            <div class="relative bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                                <button onclick="removeColumn(1)" class="absolute top-2 right-2 text-slate-300 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=400" class="w-full h-40 object-cover rounded-lg mb-4">
+                                <h3 class="font-bold text-metro-dark text-lg mb-1"><a href="details.html" class="hover:text-metro-primary">Gulshan Heights</a></h3>
+                                <p class="text-xs text-slate-500 mb-3">Road 71, Gulshan 2</p>
+                                <p class="text-xl font-bold text-metro-primary">৳ 2.8 Cr</p>
+                                <a href="contact.html" class="block w-full text-center mt-3 bg-metro-dark text-white py-2 rounded text-xs font-bold hover:bg-slate-800">Contact Agent</a>
+                            </div>
+                        </th>
+
+                        <th class="p-4 w-1/4 align-top" id="col-2">
+                            <div class="relative bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                                <button onclick="removeColumn(2)" class="absolute top-2 right-2 text-slate-300 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+                                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=400" class="w-full h-40 object-cover rounded-lg mb-4">
+                                <h3 class="font-bold text-metro-dark text-lg mb-1"><a href="details.html" class="hover:text-metro-primary">Banani Lakeview</a></h3>
+                                <p class="text-xs text-slate-500 mb-3">Road 11, Banani</p>
+                                <p class="text-xl font-bold text-metro-primary">৳ 3.2 Cr</p>
+                                <a href="contact.html" class="block w-full text-center mt-3 bg-metro-dark text-white py-2 rounded text-xs font-bold hover:bg-slate-800">Contact Agent</a>
+                            </div>
+                        </th>
+
+                        <th class="p-4 w-1/4 align-top" id="col-3">
+                            <div class="relative bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                                <button onclick="removeColumn(3)" class="absolute top-2 right-2 text-slate-300 hover:text-red-500"><i class="fa-solid fa-xmark"></i></button>
+                                <img src="https://images.unsplash.com/photo-1484154218962-a1c002085d2f?q=80&w=400" class="w-full h-40 object-cover rounded-lg mb-4">
+                                <h3 class="font-bold text-metro-dark text-lg mb-1"><a href="details.html" class="hover:text-metro-primary">Bashundhara Villa</a></h3>
+                                <p class="text-xs text-slate-500 mb-3">Block I, Bashundhara</p>
+                                <p class="text-xl font-bold text-metro-primary">৳ 1.5 Cr</p>
+                                <a href="contact.html" class="block w-full text-center mt-3 bg-metro-dark text-white py-2 rounded text-xs font-bold hover:bg-slate-800">Contact Agent</a>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody class="bg-white text-sm text-slate-600 border border-slate-200">
+                    
+                    <tr class="bg-slate-50">
+                        <td colspan="4" class="p-3 font-bold text-xs uppercase tracking-widest text-slate-400">Basic Info</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Property Size</td>
+                        <td class="p-4 cell-1">2,150 sft</td>
+                        <td class="p-4 cell-2">2,400 sft</td>
+                        <td class="p-4 cell-3">1,850 sft</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Price per Sq Ft</td>
+                        <td class="p-4 cell-1">৳ 13,000</td>
+                        <td class="p-4 cell-2">৳ 13,300</td>
+                        <td class="p-4 cell-3">৳ 8,100</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Bedrooms</td>
+                        <td class="p-4 cell-1">3</td>
+                        <td class="p-4 cell-2">3</td>
+                        <td class="p-4 cell-3">3</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Bathrooms</td>
+                        <td class="p-4 cell-1">4</td>
+                        <td class="p-4 cell-2">4</td>
+                        <td class="p-4 cell-3">3</td>
+                    </tr>
+
+                    <tr class="bg-slate-50">
+                        <td colspan="4" class="p-3 font-bold text-xs uppercase tracking-widest text-slate-400">Features & Amenities</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Parking Slots</td>
+                        <td class="p-4 cell-1">2</td>
+                        <td class="p-4 cell-2">2</td>
+                        <td class="p-4 cell-3">1</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Facing</td>
+                        <td class="p-4 cell-1">South</td>
+                        <td class="p-4 cell-2">North</td>
+                        <td class="p-4 cell-3">South-East</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Gas Connection</td>
+                        <td class="p-4 cell-1"><i class="fa-solid fa-check text-green-500"></i> Yes (Titas)</td>
+                        <td class="p-4 cell-2"><i class="fa-solid fa-xmark text-red-500"></i> No (LPG)</td>
+                        <td class="p-4 cell-3"><i class="fa-solid fa-xmark text-red-500"></i> No (LPG)</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Handover Date</td>
+                        <td class="p-4 cell-1">Ready</td>
+                        <td class="p-4 cell-2">Dec 2026</td>
+                        <td class="p-4 cell-3">Ready</td>
+                    </tr>
+
+                    <tr class="bg-slate-50">
+                        <td colspan="4" class="p-3 font-bold text-xs uppercase tracking-widest text-slate-400">Financials</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Service Charge</td>
+                        <td class="p-4 cell-1">৳ 6,000 /mo</td>
+                        <td class="p-4 cell-2">৳ 8,500 /mo</td>
+                        <td class="p-4 cell-3">৳ 4,000 /mo</td>
+                    </tr>
+                    <tr class="border-b border-slate-100 compare-row">
+                        <td class="p-4 font-bold text-metro-dark">Registration Cost</td>
+                        <td class="p-4 cell-1">~ 11%</td>
+                        <td class="p-4 cell-2">~ 11%</td>
+                        <td class="p-4 cell-3">~ 10%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="py-12 text-center">
+        <div class="max-w-md mx-auto border-2 border-dashed border-slate-300 rounded-xl p-8 hover:border-metro-primary transition cursor-pointer">
+            <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <h3 class="font-bold text-metro-dark">Add Another Property</h3>
+            <p class="text-sm text-slate-500 mt-2">Compare up to 4 listings simultaneously.</p>
+        </div>
+    </section>
+
+    <footer class="bg-metro-dark text-white py-8 mt-12">
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-xs text-slate-400">
+            <p>© 2026 MetroSpace. Designed for Smarter Decisions.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Remove Column Function
+        function removeColumn(colIndex) {
+            // Remove Header
+            const headerCell = document.getElementById(`col-${colIndex}`);
+            if(headerCell) headerCell.style.display = 'none';
+
+            // Remove Data Cells
+            const dataCells = document.querySelectorAll(`.cell-${colIndex}`);
+            dataCells.forEach(cell => {
+                cell.style.display = 'none';
+            });
+        }
+
+        // 2. Highlight Differences Function
+        function toggleDifferences() {
+            const toggle = document.getElementById('diffToggle');
+            const rows = document.querySelectorAll('.compare-row');
+
+            rows.forEach(row => {
+                // Get visible cells only
+                const cells = Array.from(row.querySelectorAll('td')).slice(1); // Skip label cell
+                const visibleCells = cells.filter(cell => cell.style.display !== 'none');
+                
+                if (visibleCells.length < 2) return; // Need at least 2 to compare
+
+                // Check if all text content is the same
+                const firstVal = visibleCells[0].innerText.trim();
+                const isDifferent = visibleCells.some(cell => cell.innerText.trim() !== firstVal);
+
+                if (toggle.checked && isDifferent) {
+                    row.classList.add('highlight-diff');
+                } else {
+                    row.classList.remove('highlight-diff');
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

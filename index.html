@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetroSpace | Smart Real Estate Bangladesh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        metro: { 
+                            dark: '#0f172a',   /* Slate 900 */
+                            primary: '#0ea5e9', /* Sky 500 */
+                            light: '#f1f5f9',   /* Slate 100 */
+                            accent: '#6366f1'   /* Indigo 500 */
+                        }
+                    },
+                    fontFamily: { 
+                        sans: ['"Inter"', 'sans-serif'] 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 4px; }
+        
+        .fade-in { animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-metro-light text-slate-700 font-sans antialiased">
+
+    <div class="bg-metro-dark text-slate-400 text-xs py-2 border-b border-slate-800">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <div class="flex gap-4">
+                <span><i class="fa-solid fa-chart-line mr-2 text-metro-primary"></i>Dhaka Market Index: +2.4%</span>
+                <span class="hidden md:inline"> | Real-time Property Data</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition">Login</a>
+                <a href="#" class="hover:text-white transition">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-metro-primary text-white rounded-lg flex items-center justify-center text-xl font-bold group-hover:bg-white group-hover:text-metro-primary transition shadow-lg">
+                    <i class="fa-brands fa-connectdevelop"></i>
+                </div>
+                <span id="navLogoText" class="text-2xl font-bold text-white tracking-tight">Metro<span class="text-metro-primary">Space</span></span>
+            </a>
+
+            <ul id="navLinks" class="hidden xl:flex items-center gap-8 font-medium text-sm text-white/80">
+                <li><a href="index.html" class="text-white font-bold">Home</a></li>
+                <li><a href="search.html" class="hover:text-metro-primary transition">Find Property</a></li>
+                <li><a href="analytics.html" class="hover:text-metro-primary transition">Market Data</a></li>
+                <li><a href="compare.html" class="hover:text-metro-primary transition">Compare</a></li>
+                <li><a href="agents.html" class="hover:text-metro-primary transition">Agents</a></li>
+                <li><a href="contact.html" class="hover:text-metro-primary transition">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" class="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-metro-primary transition"><i class="fa-solid fa-moon"></i></button>
+                <a href="search.html" class="hidden md:block bg-metro-primary text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg hover:bg-sky-400 transition">List Property</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center justify-center bg-metro-dark overflow-hidden">
+        <div class="absolute inset-0 opacity-30 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')]"></div>
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay">
+        
+        <div class="relative z-10 w-full max-w-4xl px-6 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6">
+                Find Your <span id="typewriter" class="text-metro-primary"></span><span class="animate-pulse">|</span>
+            </h1>
+            <p class="text-slate-400 text-lg mb-10">The most advanced real estate search engine in Bangladesh.</p>
+
+            <div class="bg-white p-2 rounded-2xl shadow-2xl max-w-3xl mx-auto">
+                <div class="flex gap-2 mb-2">
+                    <button onclick="switchTab('buy')" id="tab-buy" class="flex-1 py-3 rounded-xl font-bold text-sm bg-metro-dark text-white transition">Buy</button>
+                    <button onclick="switchTab('rent')" id="tab-rent" class="flex-1 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-500 hover:bg-slate-200 transition">Rent</button>
+                    <button onclick="switchTab('sold')" id="tab-sold" class="flex-1 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-500 hover:bg-slate-200 transition">Sold Prices</button>
+                </div>
+                
+                <div class="flex flex-col md:flex-row gap-2 p-2">
+                    <div class="flex-1 relative">
+                        <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" placeholder="City, Area, or Zip (e.g. Gulshan)" class="w-full bg-slate-50 pl-10 pr-4 py-4 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-metro-primary">
+                    </div>
+                    <div class="flex-1 relative">
+                        <i class="fa-solid fa-house absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <select class="w-full bg-slate-50 pl-10 pr-4 py-4 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-metro-primary appearance-none cursor-pointer">
+                            <option>Property Type</option>
+                            <option>Apartment</option>
+                            <option>Office Space</option>
+                            <option>Land</option>
+                        </select>
+                    </div>
+                    <button class="bg-metro-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-sky-400 transition shadow-lg w-full md:w-auto">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 bg-white border-b border-slate-200">
+        <div class="max-w-[1400px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <p class="text-4xl font-bold text-metro-dark mb-2" data-target="12500">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Active Listings</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-metro-dark mb-2" data-target="850">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Daily Visitors</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-metro-dark mb-2" data-target="420">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Sold this Month</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-metro-dark mb-2" data-target="98">0</p>
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Partner Agencies</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="text-3xl font-bold text-metro-dark mb-10">Trending in Dhaka</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <a href="search.html" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-6 flex flex-col justify-end">
+                        <h3 class="text-white text-xl font-bold">Gulshan</h3>
+                        <p class="text-metro-primary text-sm font-medium">Avg: ৳ 25,000 /sft</p>
+                    </div>
+                </a>
+                <a href="search.html" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer md:mt-10">
+                    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-6 flex flex-col justify-end">
+                        <h3 class="text-white text-xl font-bold">Banani</h3>
+                        <p class="text-metro-primary text-sm font-medium">Avg: ৳ 22,000 /sft</p>
+                    </div>
+                </a>
+                <a href="search.html" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-6 flex flex-col justify-end">
+                        <h3 class="text-white text-xl font-bold">Bashundhara</h3>
+                        <p class="text-metro-primary text-sm font-medium">Avg: ৳ 9,500 /sft</p>
+                    </div>
+                </a>
+                <a href="search.html" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer md:mt-10">
+                    <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent p-6 flex flex-col justify-end">
+                        <h3 class="text-white text-xl font-bold">Uttara</h3>
+                        <p class="text-metro-primary text-sm font-medium">Avg: ৳ 8,000 /sft</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold text-metro-dark">Latest Listings</h2>
+                <div class="flex gap-2">
+                    <button class="w-10 h-10 rounded-full border border-slate-200 hover:bg-metro-dark hover:text-white transition"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button class="w-10 h-10 rounded-full border border-slate-200 hover:bg-metro-dark hover:text-white transition"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-xl transition group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-metro-primary text-white text-xs font-bold px-3 py-1 rounded-md">Verified</div>
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-md font-bold text-metro-dark">৳ 2.5 Cr</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-metro-dark mb-1">Sky View Tower</h3>
+                        <p class="text-sm text-slate-500 mb-4"><i class="fa-solid fa-map-pin mr-1"></i> Dhanmondi 27</p>
+                        <div class="flex justify-between text-sm text-slate-600 border-t border-slate-100 pt-4">
+                            <span><i class="fa-solid fa-bed"></i> 3 Bed</span>
+                            <span><i class="fa-solid fa-bath"></i> 3 Bath</span>
+                            <span><i class="fa-solid fa-ruler-combined"></i> 2100 sft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-xl transition group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-metro-dark text-white text-xs font-bold px-3 py-1 rounded-md">New</div>
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-md font-bold text-metro-dark">৳ 1.1 Cr</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-metro-dark mb-1">Urban Heights</h3>
+                        <p class="text-sm text-slate-500 mb-4"><i class="fa-solid fa-map-pin mr-1"></i> Mirpur DOHS</p>
+                        <div class="flex justify-between text-sm text-slate-600 border-t border-slate-100 pt-4">
+                            <span><i class="fa-solid fa-bed"></i> 3 Bed</span>
+                            <span><i class="fa-solid fa-bath"></i> 2 Bath</span>
+                            <span><i class="fa-solid fa-ruler-combined"></i> 1450 sft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-xl transition group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-md">Premium</div>
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-md font-bold text-metro-dark">৳ 5.2 Cr</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-lg text-metro-dark mb-1">Lake Shore Villa</h3>
+                        <p class="text-sm text-slate-500 mb-4"><i class="fa-solid fa-map-pin mr-1"></i> Gulshan 2</p>
+                        <div class="flex justify-between text-sm text-slate-600 border-t border-slate-100 pt-4">
+                            <span><i class="fa-solid fa-bed"></i> 4 Bed</span>
+                            <span><i class="fa-solid fa-bath"></i> 5 Bath</span>
+                            <span><i class="fa-solid fa-ruler-combined"></i> 3500 sft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-metro-dark text-white">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-16">Why Choose MetroSpace?</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-16 h-16 rounded-full bg-metro-primary flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Data-Driven Insights</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">We use 10 years of Dhaka property data to give you accurate price estimations and rental yield forecasts.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-16 h-16 rounded-full bg-indigo-500 flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-vr-cardboard"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">3D Virtual Tours</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Tour properties from the comfort of your home. Our Matterport technology creates realistic digital twins.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500 flex items-center justify-center text-2xl mx-auto mb-6">
+                        <i class="fa-solid fa-file-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Verified Agents</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Every agent on our platform is background checked and registered with REHAB for your safety.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white overflow-hidden">
+        <div class="max-w-[1200px] mx-auto bg-slate-900 rounded-3xl p-12 md:p-20 relative flex flex-col md:flex-row items-center justify-between">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-metro-primary rounded-full blur-[100px] opacity-20"></div>
+            
+            <div class="relative z-10 max-w-lg">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Property Search in Your Pocket</h2>
+                <p class="text-slate-300 mb-8">Download the MetroSpace app. Get real-time notifications for new listings, price drops, and chat directly with owners.</p>
+                <div class="flex gap-4">
+                    <button class="bg-white text-slate-900 px-6 py-3 rounded-xl font-bold flex items-center gap-3 hover:bg-slate-200 transition">
+                        <i class="fa-brands fa-apple text-2xl"></i> App Store
+                    </button>
+                    <button class="bg-white text-slate-900 px-6 py-3 rounded-xl font-bold flex items-center gap-3 hover:bg-slate-200 transition">
+                        <i class="fa-brands fa-google-play text-2xl"></i> Google Play
+                    </button>
+                </div>
+            </div>
+            
+            <div class="relative z-10 mt-10 md:mt-0 w-64 md:w-80">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=400" class="rounded-3xl border-8 border-slate-800 shadow-2xl rotate-3 hover:rotate-0 transition duration-500">
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-metro-dark text-white pt-20 pb-10 border-t border-slate-800">
+        <div class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="text-2xl font-bold tracking-tight mb-6 block">Metro<span class="text-metro-primary">Space</span></a>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Dhaka's leading PropTech platform. Connecting buyers, sellers, and agents through data and technology.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-metro-primary hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-metro-primary hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-metro-primary hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="search.html" class="hover:text-metro-primary transition">Properties for Sale</a></li>
+                    <li><a href="search.html" class="hover:text-metro-primary transition">Properties for Rent</a></li>
+                    <li><a href="agents.html" class="hover:text-metro-primary transition">Find an Agent</a></li>
+                    <li><a href="compare.html" class="hover:text-metro-primary transition">Compare Homes</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Company</h4>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="#" class="hover:text-metro-primary transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-metro-primary transition">Careers</a></li>
+                    <li><a href="#" class="hover:text-metro-primary transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-metro-primary transition">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6">Newsletter</h4>
+                <p class="text-sm text-slate-400 mb-4">Latest market trends in your inbox.</p>
+                <div class="flex">
+                    <input type="text" placeholder="Email" class="w-full bg-slate-800 border border-slate-700 rounded-l-lg px-4 py-2 text-sm focus:outline-none focus:border-metro-primary text-white">
+                    <button class="bg-metro-primary text-white px-4 py-2 rounded-r-lg hover:bg-sky-400 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-[1400px] mx-auto px-6 pt-8 border-t border-slate-800 text-center text-slate-500 text-xs font-medium">
+            &copy; 2026 MetroSpace Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Sticky Navbar Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            const navLogoText = document.getElementById('navLogoText');
+            const navLinks = document.getElementById('navLinks');
+            
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white', 'shadow-md', 'py-2');
+                nav.classList.remove('bg-transparent', 'py-4');
+                navLogoText.classList.remove('text-white');
+                navLogoText.classList.add('text-slate-900');
+                navLinks.classList.remove('text-white/80');
+                navLinks.classList.add('text-slate-600');
+            } else {
+                nav.classList.remove('bg-white', 'shadow-md', 'py-2');
+                nav.classList.add('bg-transparent', 'py-4');
+                navLogoText.classList.add('text-white');
+                navLogoText.classList.remove('text-slate-900');
+                navLinks.classList.add('text-white/80');
+                navLinks.classList.remove('text-slate-600');
+            }
+        });
+
+        // 2. Tab Switching Logic
+        function switchTab(tab) {
+            const btnBuy = document.getElementById('tab-buy');
+            const btnRent = document.getElementById('tab-rent');
+            const btnSold = document.getElementById('tab-sold');
+            
+            // Reset classes
+            const activeClass = "bg-metro-dark text-white";
+            const inactiveClass = "bg-slate-100 text-slate-500 hover:bg-slate-200";
+            
+            [btnBuy, btnRent, btnSold].forEach(btn => {
+                btn.className = `flex-1 py-3 rounded-xl font-bold text-sm transition ${inactiveClass}`;
+            });
+
+            // Set Active
+            if(tab === 'buy') btnBuy.className = `flex-1 py-3 rounded-xl font-bold text-sm transition ${activeClass}`;
+            if(tab === 'rent') btnRent.className = `flex-1 py-3 rounded-xl font-bold text-sm transition ${activeClass}`;
+            if(tab === 'sold') btnSold.className = `flex-1 py-3 rounded-xl font-bold text-sm transition ${activeClass}`;
+        }
+
+        // 3. Typewriter Effect
+        const textElement = document.getElementById('typewriter');
+        const phrases = ['Dream Home', 'Office Space', 'Apartment', 'Plot'];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                setTimeout(type, 2000); // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500); // Pause before next word
+            } else {
+                setTimeout(type, isDeleting ? 100 : 200);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+        // 4. Counter Animation
+        const counters = document.querySelectorAll('[data-target]');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const increment = target / 200;
+            
+            const updateCounter = () => {
+                const c = +counter.innerText;
+                if(c < target) {
+                    counter.innerText = Math.ceil(c + increment);
+                    setTimeout(updateCounter, 10);
+                } else {
+                    counter.innerText = target.toLocaleString();
+                }
+            };
+            updateCounter();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Properties | MetroSpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        metro: { 
+                            dark: '#0f172a',
+                            primary: '#0ea5e9',
+                            light: '#f1f5f9',
+                            accent: '#6366f1'
+                        }
+                    },
+                    fontFamily: { sans: ['"Inter"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-metro-light text-slate-700 font-sans antialiased">
+
+    <nav class="bg-metro-dark py-4 sticky top-0 z-50 shadow-md">
+        <div class="max-w-[1400px] mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-metro-primary text-white rounded-lg flex items-center justify-center font-bold">
+                    <i class="fa-brands fa-connectdevelop"></i>
+                </div>
+                <span class="text-xl font-bold text-white tracking-tight">Metro<span class="text-metro-primary">Space</span></span>
+            </a>
+            
+            <div class="hidden md:flex flex-1 mx-12 max-w-xl relative">
+                <input type="text" placeholder="Search by City, ID, or Project..." class="w-full bg-slate-800 text-white rounded-lg pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-metro-primary">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+            </div>
+
+            <div class="flex items-center gap-4 text-white text-sm font-medium">
+                <a href="index.html" class="hover:text-metro-primary">Home</a>
+                <a href="#" class="text-metro-primary">Buy</a>
+                <a href="#" class="hover:text-metro-primary">Rent</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-white border-b border-slate-200 py-4">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-xs text-slate-500">
+                <a href="index.html" class="hover:text-metro-primary">Home</a> <span class="mx-2">/</span>
+                <span>Dhaka</span> <span class="mx-2">/</span>
+                <span class="font-bold text-metro-dark">Properties for Sale</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-bold text-slate-700">142 Results</span>
+                <select id="sortSelect" onchange="sortListings()" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none cursor-pointer">
+                    <option value="newest">Newest First</option>
+                    <option value="lowHigh">Price: Low to High</option>
+                    <option value="highLow">Price: High to Low</option>
+                </select>
+                <div class="flex border border-slate-200 rounded-lg overflow-hidden">
+                    <button class="px-3 py-1.5 bg-metro-primary text-white"><i class="fa-solid fa-list"></i></button>
+                    <button class="px-3 py-1.5 bg-white hover:bg-slate-50"><i class="fa-solid fa-map"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-[1400px] mx-auto px-6 py-8 grid lg:grid-cols-4 gap-8">
+        
+        <aside class="lg:col-span-1 space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 sticky top-24">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-bold text-metro-dark">Filters</h3>
+                    <button class="text-xs text-metro-primary hover:underline">Reset</button>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Location</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                            <input type="checkbox" class="accent-metro-primary" checked> Gulshan
+                        </label>
+                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                            <input type="checkbox" class="accent-metro-primary"> Banani
+                        </label>
+                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                            <input type="checkbox" class="accent-metro-primary"> Bashundhara R/A
+                        </label>
+                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                            <input type="checkbox" class="accent-metro-primary"> Uttara
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Budget (BDT)</label>
+                    <input type="range" min="50" max="500" value="250" class="w-full mb-2" id="priceRange" oninput="updatePriceLabel(this.value)">
+                    <div class="flex justify-between text-xs font-bold text-metro-dark">
+                        <span>50 Lac</span>
+                        <span id="priceLabel">2.5 Cr</span>
+                        <span>5 Cr+</span>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Bedrooms</label>
+                    <div class="flex gap-2">
+                        <button class="flex-1 py-2 border border-slate-200 rounded-lg text-sm hover:bg-metro-primary hover:text-white transition">2</button>
+                        <button class="flex-1 py-2 bg-metro-primary text-white rounded-lg text-sm font-bold shadow-md">3</button>
+                        <button class="flex-1 py-2 border border-slate-200 rounded-lg text-sm hover:bg-metro-primary hover:text-white transition">4</button>
+                        <button class="flex-1 py-2 border border-slate-200 rounded-lg text-sm hover:bg-metro-primary hover:text-white transition">5+</button>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Size (Sq Ft)</label>
+                    <div class="flex gap-2 items-center">
+                        <input type="number" placeholder="Min" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm focus:outline-none">
+                        <span class="text-slate-400">-</span>
+                        <input type="number" placeholder="Max" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-sm focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Must Haves</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                            <input type="checkbox" class="accent-metro-primary"> South Facing
+                        </label>
+                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                            <input type="checkbox" class="accent-metro-primary"> Corner Plot
+                        </label>
+                        <label class="flex items-center gap-2 text-sm cursor-pointer">
+                            <input type="checkbox" class="accent-metro-primary"> Full Generator
+                        </label>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-6 bg-metro-dark text-white py-3 rounded-lg font-bold text-sm hover:bg-slate-800 transition">Apply Filters</button>
+            </div>
+        </aside>
+
+        <main class="lg:col-span-3">
+            
+            <div class="flex gap-2 mb-6 overflow-x-auto pb-2 scrollbar-hide">
+                <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium flex items-center gap-2">Gulshan <i class="fa-solid fa-xmark cursor-pointer"></i></span>
+                <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium flex items-center gap-2">3 Beds <i class="fa-solid fa-xmark cursor-pointer"></i></span>
+                <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium flex items-center gap-2">Ready Flat <i class="fa-solid fa-xmark cursor-pointer"></i></span>
+                <button class="text-xs text-metro-primary font-bold hover:underline">Clear All</button>
+            </div>
+
+            <div id="listingsContainer" class="space-y-6">
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row gap-6 hover:shadow-lg transition group">
+                    <div class="md:w-72 h-48 rounded-lg overflow-hidden relative shrink-0">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-2 left-2 bg-metro-primary text-white text-[10px] font-bold px-2 py-1 rounded">Verified</span>
+                        <button class="absolute top-2 right-2 bg-white/80 p-1.5 rounded-full hover:text-red-500 transition"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-xl text-metro-dark group-hover:text-metro-primary transition"><a href="details.html">Lakeview Apartment</a></h3>
+                                <p class="text-xl font-bold text-metro-primary">৳ 2.8 Cr</p>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> Road 71, Gulshan 2</p>
+                            
+                            <div class="flex gap-4 mt-4 text-sm text-slate-600">
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-bed"></i> 3 Beds</span>
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-bath"></i> 4 Baths</span>
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-ruler-combined"></i> 2150 sft</span>
+                            </div>
+                            <div class="flex gap-2 mt-3 flex-wrap">
+                                <span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">Ready</span>
+                                <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">South Facing</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-4 pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=100" class="w-8 h-8 rounded-full object-cover">
+                                <span class="text-xs font-bold text-slate-600">Agent: Rafiqul</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="px-4 py-2 border border-slate-200 rounded-lg text-xs font-bold hover:bg-slate-50">Call</button>
+                                <button class="px-4 py-2 bg-metro-dark text-white rounded-lg text-xs font-bold hover:bg-slate-800">Email</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row gap-6 hover:shadow-lg transition group">
+                    <div class="md:w-72 h-48 rounded-lg overflow-hidden relative shrink-0">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-2 left-2 bg-indigo-500 text-white text-[10px] font-bold px-2 py-1 rounded">New</span>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-xl text-metro-dark group-hover:text-metro-primary transition"><a href="details.html">Bashundhara Garden</a></h3>
+                                <p class="text-xl font-bold text-metro-primary">৳ 1.2 Cr</p>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> Block I, Bashundhara</p>
+                            
+                            <div class="flex gap-4 mt-4 text-sm text-slate-600">
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-bed"></i> 3 Beds</span>
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-bath"></i> 3 Baths</span>
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-ruler-combined"></i> 1450 sft</span>
+                            </div>
+                            <div class="flex gap-2 mt-3 flex-wrap">
+                                <span class="text-[10px] bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded font-bold">Under Construction</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-4 pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100" class="w-8 h-8 rounded-full object-cover">
+                                <span class="text-xs font-bold text-slate-600">Agent: Sarah</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="px-4 py-2 border border-slate-200 rounded-lg text-xs font-bold hover:bg-slate-50">Call</button>
+                                <button class="px-4 py-2 bg-metro-dark text-white rounded-lg text-xs font-bold hover:bg-slate-800">Email</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row gap-6 hover:shadow-lg transition group">
+                    <div class="md:w-72 h-48 rounded-lg overflow-hidden relative shrink-0">
+                        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-2 left-2 bg-slate-700 text-white text-[10px] font-bold px-2 py-1 rounded">Used</span>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-xl text-metro-dark group-hover:text-metro-primary transition"><a href="details.html">Uttara Sector 4</a></h3>
+                                <p class="text-xl font-bold text-metro-primary">৳ 95 Lac</p>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i> Road 12, Uttara</p>
+                            
+                            <div class="flex gap-4 mt-4 text-sm text-slate-600">
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-bed"></i> 3 Beds</span>
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-bath"></i> 2 Baths</span>
+                                <span class="flex items-center gap-1 bg-slate-50 px-2 py-1 rounded"><i class="fa-solid fa-ruler-combined"></i> 1300 sft</span>
+                            </div>
+                            <div class="flex gap-2 mt-3 flex-wrap">
+                                <span class="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">Gas Connection</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-4 pt-4 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-metro-primary text-white flex items-center justify-center font-bold text-xs">M</div>
+                                <span class="text-xs font-bold text-slate-600">Agent: Metro Team</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="px-4 py-2 border border-slate-200 rounded-lg text-xs font-bold hover:bg-slate-50">Call</button>
+                                <button class="px-4 py-2 bg-metro-dark text-white rounded-lg text-xs font-bold hover:bg-slate-800">Email</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-10 flex justify-center gap-2">
+                <button class="w-10 h-10 rounded-lg bg-metro-dark text-white font-bold shadow-md">1</button>
+                <button class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-500 hover:bg-slate-50 font-bold">2</button>
+                <button class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-500 hover:bg-slate-50 font-bold">3</button>
+                <button class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-slate-500 hover:bg-slate-50 font-bold"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="bg-metro-dark text-white py-8 mt-12">
+        <div class="max-w-[1400px] mx-auto px-6 text-center text-xs text-slate-400">
+            <p>&copy; 2026 MetroSpace. <a href="#" class="hover:text-metro-primary">Privacy</a> | <a href="#" class="hover:text-metro-primary">Terms</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Dynamic Price Label Update
+        function updatePriceLabel(val) {
+            let label = "";
+            if (val < 100) label = val + " Lac";
+            else {
+                let crore = val / 100;
+                label = crore + " Cr";
+            }
+            document.getElementById('priceLabel').innerText = label;
+        }
+
+        // 2. Simple Sort Simulation (Shuffle for demo)
+        function sortListings() {
+            const container = document.getElementById('listingsContainer');
+            const items = Array.from(container.children);
+            
+            // Just reversing/shuffling to simulate sorting for the static demo
+            const sorted = items.reverse();
+            
+            container.innerHTML = "";
+            sorted.forEach(item => container.appendChild(item));
+        }
+    </script>
+
+</body>
+</html>
